@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brew & Bites Café — Crafted Coffee & Bites</title>
+  <meta name="description"
+    content="Experience high-quality espresso blends, freshly baked croissants, and artisanal pastries at Brew & Bites Café. Order online today!">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="has-banner">
+
+  <!-- PAGE LOADER -->
+  <div id="page-loader">
+    <div class="loader-container">
+      <div class="steam-container">
+        <span class="steam-line"></span>
+        <span class="steam-line"></span>
+        <span class="steam-line"></span>
+      </div>
+      <div class="coffee-cup-loader">
+        <div class="coffee-liquid"></div>
+      </div>
+      <div class="loader-text">BREWING</div>
+    </div>
+  </div>
+
+  <!-- LOYALTY / REWARDS BANNER -->
+  <div id="rewards-banner">
+    <div class="banner-content">
+      🎁 Join our loyalty rewards program – earn <strong>1 point per ₹10 spent</strong> on all orders! Use code <strong
+        style="text-decoration: underline;">BREW10</strong> for 10% OFF.
+    </div>
+    <button class="banner-close-btn" id="close-banner" aria-label="Dismiss banner">&times;</button>
+  </div>
+
+  <!-- HEADER / NAVIGATION -->
+  <header>
+    <nav>
+      <div class="logo-container">
+        <span class="logo-icon">☕</span>
+        <div class="logo-text">Brew&<span>Bites</span></div>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+      </ul>
+      <div class="nav-controls">
+        <!-- Theme Toggle -->
+        <div class="theme-switch-wrapper">
+          <label class="theme-switch" for="theme-toggle">
+            <input type="checkbox" id="theme-toggle">
+            <div class="slider">
+              <div class="slider-icons">
+                <span>☀️</span>
+                <span>🌙</span>
+              </div>
+            </div>
+          </label>
+        </div>
+        <!-- Cart Icon -->
+        <button class="cart-icon-btn" id="open-cart-btn" aria-label="Open shopping cart">
+          <svg class="cart-icon-svg" viewBox="0 0 24 24">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4H6z" />
+            <path d="M3 6h18" />
+            <path d="M16 10a4 4 0 01-8 0" />
+          </svg>
+          <span id="cart-badge" class="cart-badge">0</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero" id="hero">
+      <div class="hero-parallax-bg" id="hero-bg"></div>
+      <div class="hero-content">
+        <div class="hero-subtitle">Brewed to Perfection</div>
+        <h1 class="hero-title">Crafted Coffee & Freshly Baked Bites</h1>
+        <p class="hero-desc">Indulge in our carefully selected single-origin espresso blends and warm, flaky pastries.
+          Order online now for instant pick-up or cozy dining.</p>
+        <div class="hero-ctas">
+          <a href="#menu" class="btn btn-primary magnetic-btn">Order Online</a>
+          <a href="#gallery" class="btn btn-secondary magnetic-btn">Explore Café</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS SECTION -->
+    <section class="stats-section">
+      <div class="stats-container">
+        <div class="stat-item">
+          <div class="stat-number" data-target="15">0</div>
+          <div class="stat-label">Artisanal Blends</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-target="2500">0</div>
+          <div class="stat-label">Happy Customers</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-target="12">0</div>
+          <div class="stat-label">Awards Won</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENU / ORDERING SECTION -->
+    <section class="menu-section" id="menu">
+      <div class="section-title-wrapper">
+        <div class="section-subtitle">Our Menu</div>
+        <h2 class="section-title">Order Your Favorites</h2>
+      </div>
+
+      <div class="menu-tabs">
+        <button class="menu-tab-btn active" data-category="all">All Items</button>
+        <button class="menu-tab-btn" data-category="drinks">Drinks</button>
+        <button class="menu-tab-btn" data-category="bites">Bites</button>
+      </div>
+
+      <div class="menu-grid" id="menu-grid">
+        <!-- Dynamic Menu Cards loaded by Javascript -->
+      </div>
+    </section>
+
+    <!-- GALLERY SECTION (MASONRY) -->
+    <section class="gallery-section" id="gallery">
+      <div class="section-title-wrapper">
+        <div class="section-subtitle">Moments & Vibe</div>
+        <h2 class="section-title">Café Gallery</h2>
+      </div>
+
+      <div class="gallery-container">
+        <div class="masonry-grid" id="gallery-grid">
+          <!-- Masonry item 1 -->
+          <div class="gallery-item" data-index="0">
+            <div class="gallery-item-placeholder"
+              style="height: 320px; background: linear-gradient(to bottom, rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.65)), url('https://images.unsplash.com/photo-1511920170033-f8396924c348?q=80&w=600&auto=format&fit=crop') no-repeat center/cover;">
+              <div class="gallery-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="M21 21l-4.35-4.35" />
+                </svg>
+              </div>
+              <div class="gallery-info">
+                <div class="gallery-title">Espresso Bar</div>
+                <div class="gallery-tag">Craft</div>
+              </div>
+            </div>
+          </div>
+          <!-- Masonry item 2 -->
+          <div class="gallery-item" data-index="1">
+            <div class="gallery-item-placeholder"
+              style="height: 240px; background: linear-gradient(to bottom, rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.65)), url('https://images.unsplash.com/photo-1555507036-ab1f4038808a?q=80&w=600&auto=format&fit=crop') no-repeat center/cover;">
+              <div class="gallery-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="M21 21l-4.35-4.35" />
+                </svg>
+              </div>
+              <div class="gallery-info">
+                <div class="gallery-title">Fresh Croissants</div>
+                <div class="gallery-tag">Bakes</div>
+              </div>
+            </div>
+          </div>
+          <!-- Masonry item 3 -->
+          <div class="gallery-item" data-index="2">
+            <div class="gallery-item-placeholder"
+              style="height: 380px; background: linear-gradient(to bottom, rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.65)), url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=600&auto=format&fit=crop') no-repeat center/cover;">
+              <div class="gallery-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="M21 21l-4.35-4.35" />
+                </svg>
+              </div>
+              <div class="gallery-info">
+                <div class="gallery-title">Pour Over Corner</div>
+                <div class="gallery-tag">Brewing</div>
+              </div>
+            </div>
+          </div>
+          <!-- Masonry item 4 -->
+          <div class="gallery-item" data-index="3">
+            <div class="gallery-item-placeholder"
+              style="height: 280px; background: linear-gradient(to bottom, rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.65)), url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=600&auto=format&fit=crop') no-repeat center/cover;">
+              <div class="gallery-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="M21 21l-4.35-4.35" />
+                </svg>
+              </div>
+              <div class="gallery-info">
+                <div class="gallery-title">Cozy Nook</div>
+                <div class="gallery-tag">Interior</div>
+              </div>
+            </div>
+          </div>
+          <!-- Masonry item 5 -->
+          <div class="gallery-item" data-index="4">
+            <div class="gallery-item-placeholder"
+              style="height: 340px; background: linear-gradient(to bottom, rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.65)), url('https://images.unsplash.com/photo-1536256263959-770b48d82b0a?q=80&w=600&auto=format&fit=crop') no-repeat center/cover;">
+              <div class="gallery-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="M21 21l-4.35-4.35" />
+                </svg>
+              </div>
+              <div class="gallery-info">
+                <div class="gallery-title">Matcha Latte</div>
+                <div class="gallery-tag">Drinks</div>
+              </div>
+            </div>
+          </div>
+          <!-- Masonry item 6 -->
+          <div class="gallery-item" data-index="5">
+            <div class="gallery-item-placeholder"
+              style="height: 260px; background: linear-gradient(to bottom, rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.65)), url('https://images.unsplash.com/photo-1541532713592-79a0317b6b77?q=80&w=600&auto=format&fit=crop') no-repeat center/cover;">
+              <div class="gallery-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="M21 21l-4.35-4.35" />
+                </svg>
+              </div>
+              <div class="gallery-info">
+                <div class="gallery-title">Artisanal Toast</div>
+                <div class="gallery-tag">Bites</div>
+              </div>
+            </div>
+          </div>
+          <!-- Masonry item 7 -->
+          <div class="gallery-item" data-index="6">
+            <div class="gallery-item-placeholder"
+              style="height: 360px; background: linear-gradient(to bottom, rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.65)), url('https://images.unsplash.com/photo-1497515114629-f71d768fd07c?q=80&w=600&auto=format&fit=crop') no-repeat center/cover;">
+              <div class="gallery-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="M21 21l-4.35-4.35" />
+                </svg>
+              </div>
+              <div class="gallery-info">
+                <div class="gallery-title">Roasting Process</div>
+                <div class="gallery-tag">Beans</div>
+              </div>
+            </div>
+          </div>
+          <!-- Masonry item 8 -->
+          <div class="gallery-item" data-index="7">
+            <div class="gallery-item-placeholder"
+              style="height: 250px; background: linear-gradient(to bottom, rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.65)), url('https://images.unsplash.com/photo-1519869325930-281384150729?q=80&w=600&auto=format&fit=crop') no-repeat center/cover;">
+              <div class="gallery-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="M21 21l-4.35-4.35" />
+                </svg>
+              </div>
+              <div class="gallery-info">
+                <div class="gallery-title">Sweet Lemon Curd</div>
+                <div class="gallery-tag">Bakes</div>
+              </div>
+            </div>
+          </div>
+          <!-- Masonry item 9 -->
+          <div class="gallery-item" data-index="8">
+            <div class="gallery-item-placeholder"
+              style="height: 310px; background: linear-gradient(to bottom, rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.65)), url('https://images.unsplash.com/photo-1517701604599-bb29b565090c?q=80&w=600&auto=format&fit=crop') no-repeat center/cover;">
+              <div class="gallery-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="M21 21l-4.35-4.35" />
+                </svg>
+              </div>
+              <div class="gallery-info">
+                <div class="gallery-title">Cold Brew Bottle</div>
+                <div class="gallery-tag">Bottled</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEWS SECTION -->
+    <section class="reviews-section" id="reviews">
+      <div class="section-title-wrapper">
+        <div class="section-subtitle">Testimonials</div>
+        <h2 class="section-title">What Our Guests Say</h2>
+      </div>
+
+      <div class="carousel-wrapper">
+        <div class="carousel-marquee" id="reviews-marquee">
+          <!-- Marquee contents dynamically populated & duplicated by script -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-col">
+        <h3>Brew&Bites</h3>
+        <p>Your local sanctuary for high-end roasted coffee and premium, home-made pastries.</p>
+        <div class="social-links">
+          <a href="#" class="social-icon" aria-label="Facebook">FB</a>
+          <a href="#" class="social-icon" aria-label="Instagram">IG</a>
+          <a href="#" class="social-icon" aria-label="Twitter">TW</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h3>Opening Hours</h3>
+        <p>Monday - Friday: 7:00 AM - 8:00 PM</p>
+        <p>Saturday - Sunday: 8:00 AM - 9:00 PM</p>
+      </div>
+      <div class="footer-col">
+        <h3>Contact Us</h3>
+        <p>📍 12 Coffee Street, Gourmet Hub, IN</p>
+        <p>📞 +91 98765 43210</p>
+        <p>✉️ hello@brewandbites.com</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Brew & Bites Café. All rights reserved.</p>
+      <p>Made with ☕ and Vanilla JS</p>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX POPUP -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close lightbox">&times;</button>
+    <button class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous image">
+      <svg viewBox="0 0 24 24">
+        <path d="M15 19l-7-7 7-7" />
+      </svg>
+    </button>
+    <div class="lightbox-content">
+      <div class="lightbox-placeholder" id="lightbox-img-placeholder">
+        <!-- Rendered placeholder gradient in JS -->
+      </div>
+      <div class="lightbox-caption">
+        <div class="lightbox-title" id="lightbox-title">Title</div>
+        <div class="lightbox-desc" id="lightbox-desc">Category</div>
+      </div>
+    </div>
+    <button class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next image">
+      <svg viewBox="0 0 24 24">
+        <path d="M9 5l7 7-7 7" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- SHOPPING CART DRAWER -->
+  <div class="cart-drawer-overlay" id="cart-drawer-overlay"></div>
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-header">
+      <h2>Shopping Cart</h2>
+      <button class="cart-close-btn" id="close-cart-btn" aria-label="Close shopping cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+    <div class="cart-items-container" id="cart-items-list">
+      <!-- Loaded dynamically via JS -->
+    </div>
+    <div class="cart-footer">
+      <div class="cart-summary-row">
+        <span>Subtotal</span>
+        <span id="cart-subtotal">₹0.00</span>
+      </div>
+      <div class="cart-summary-row">
+        <span>GST (18%)</span>
+        <span id="cart-gst">₹0.00</span>
+      </div>
+      <div class="cart-summary-row" style="color: var(--accent); font-weight: 500;">
+        <span>Loyalty Points Earning</span>
+        <span id="cart-points">0 pts</span>
+      </div>
+      <div class="cart-summary-row total">
+        <span>Total</span>
+        <span id="cart-total">₹0.00</span>
+      </div>
+      <button class="btn btn-primary checkout-btn" id="go-checkout-btn">Proceed to Checkout</button>
+    </div>
+  </div>
+
+  <!-- CHECKOUT MODAL -->
+  <div class="modal-overlay" id="checkout-modal-overlay">
+    <div class="modal-card">
+      <button class="modal-close-btn" id="close-checkout-btn" aria-label="Close modal">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+
+      <!-- Checkout Main State -->
+      <div id="checkout-main-state">
+        <h2 class="modal-title">Order Summary</h2>
+        <div class="checkout-summary-list" id="checkout-summary-items">
+          <!-- Loaded dynamically via JS -->
+        </div>
+
+        <div class="promo-code-section">
+          <input type="text" class="promo-input" id="promo-input" placeholder="Promo code (e.g. BREW10)"
+            aria-label="Promo code input">
+          <button class="promo-btn" id="apply-promo-btn">Apply</button>
+        </div>
+
+        <div class="promo-applied-badge" id="promo-applied-badge">
+          <span>🏷️ Promo Applied: <strong>10% Off</strong></span>
+          <button id="remove-promo-btn">&times;</button>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 30px;">
+          <div class="cart-summary-row">
+            <span>Items Subtotal</span>
+            <span id="checkout-subtotal">₹0.00</span>
+          </div>
+          <div class="cart-summary-row" id="checkout-discount-row" style="display: none; color: var(--toast-success);">
+            <span>Discount (10%)</span>
+            <span id="checkout-discount">-₹0.00</span>
+          </div>
+          <div class="cart-summary-row">
+            <span>Tax (GST 18%)</span>
+            <span id="checkout-gst">₹0.00</span>
+          </div>
+          <div class="cart-summary-row total">
+            <span>Total Payable</span>
+            <span id="checkout-total">₹0.00</span>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" id="place-order-btn" style="width: 100%;">Place Order (Pay on Pick-up)</button>
+      </div>
+
+      <!-- Checkout Success State -->
+      <div class="checkout-success-container" id="checkout-success-state">
+        <div class="success-icon">✓</div>
+        <h2 class="success-title">Order Confirmed!</h2>
+        <p class="success-text">Your delicious brewing experience is being prepared. Grab it in 15 minutes at the
+          counter!</p>
+        <p class="success-text" style="margin-top: 15px; font-weight: 600; color: var(--accent);">Order ID: <span
+            id="success-order-id">#BB-1032</span></p>
+        <button class="btn btn-primary" id="success-close-btn" style="margin-top: 30px; width: 100%;">Awesome!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FIRST VISIT PROMO POPUP -->
+  <div class="modal-overlay" id="promo-popup-overlay">
+    <div class="modal-card" id="promo-popup-card">
+      <button class="modal-close-btn" id="close-promo-popup" aria-label="Close popup">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+
+      <!-- Signup State -->
+      <div id="promo-popup-signup">
+        <span class="promo-popup-icon">🎁</span>
+        <h2 class="modal-title" style="margin-bottom: 10px;">First Time Here?</h2>
+        <div class="promo-popup-discount">Get 10% OFF</div>
+        <p class="promo-popup-text">Sign up for our rewards club and claim your 10% discount coupon code instantly!</p>
+
+        <form class="promo-email-form" id="promo-email-form" onsubmit="return false;">
+          <input type="email" class="promo-email-input" id="promo-email-input" placeholder="Enter your email address"
+            required aria-label="Email for promo discount">
+          <button type="submit" class="promo-submit-btn">Claim Coupon</button>
+        </form>
+      </div>
+
+      <!-- Success State -->
+      <div class="promo-popup-success-container" id="promo-popup-success">
+        <span class="promo-popup-icon">🎉</span>
+        <h2 class="modal-title" style="margin-bottom: 10px;">Congratulations!</h2>
+        <p class="promo-popup-text">Use the code below during checkout to save 10% on your first order:</p>
+        <div class="promo-coupon-code" id="coupon-code-click">BREW10</div>
+        <p class="promo-popup-text" style="font-size: 0.85rem; opacity: 0.7;">Click the code above to copy it to your
+          clipboard.</p>
+        <button class="btn btn-primary" id="promo-done-btn" style="width: 100%;">Get Started</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast">
+    <span class="toast-success-icon">✓</span>
+    <span id="toast-message">Item added to cart!</span>
+  </div>
+
+  <!-- FLOATING CART BUTTON -->
+  <button class="floating-cart-btn" id="floating-cart-btn" aria-label="Open shopping cart">
+    <svg class="cart-icon-svg" viewBox="0 0 24 24">
+      <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4H6z" />
+      <path d="M3 6h18" />
+      <path d="M16 10a4 4 0 01-8 0" />
+    </svg>
+    <span id="floating-cart-badge" class="cart-badge">0</span>
+  </button>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
